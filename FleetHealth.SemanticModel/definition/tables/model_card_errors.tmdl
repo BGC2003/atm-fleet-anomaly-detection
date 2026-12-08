@@ -1,0 +1,83 @@
+table model_card_errors
+	lineageTag: 90831696-a76d-500b-ad72-c81e575c8a30
+
+	column model
+		dataType: string
+		lineageTag: d436e2bb-031a-5f83-92cb-876a01fc34d2
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: ed0ae4f7-e743-5fc6-906e-e89807dd7c8e
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column card_error_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: caed9840-5445-54c7-82c6-2186ee37c759
+		summarizeBy: none
+		sourceColumn: card_error_rate
+
+		annotation SummarizationSetBy = User
+
+	column usual_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 7c32208f-e960-53b7-b71f-520c188f3333
+		summarizeBy: none
+		sourceColumn: usual_rate
+
+		annotation SummarizationSetBy = User
+
+	column fleet_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 8181c03c-8489-516d-aeda-0f671c399f56
+		summarizeBy: none
+		sourceColumn: fleet_rate
+
+		annotation SummarizationSetBy = User
+
+	column rise
+		dataType: double
+		lineageTag: ee832b31-80b0-5fca-8556-9b243aa74dde
+		summarizeBy: none
+		sourceColumn: rise
+
+		annotation SummarizationSetBy = User
+
+	column fleet_rise
+		dataType: double
+		lineageTag: e44606be-2309-57f6-a5bf-1cc588a2e543
+		summarizeBy: none
+		sourceColumn: fleet_rise
+
+		annotation SummarizationSetBy = User
+
+	column z
+		dataType: double
+		lineageTag: cbac0fef-fbb4-5c35-aa82-c437fbfdf522
+		summarizeBy: none
+		sourceColumn: z
+
+		annotation SummarizationSetBy = User
+
+	partition model_card_errors = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "model_card_errors.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"model", type text}, {"date", type date}, {"card_error_rate", type number}, {"usual_rate", type number}, {"fleet_rate", type number}, {"rise", type number}, {"fleet_rise", type number}, {"z", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

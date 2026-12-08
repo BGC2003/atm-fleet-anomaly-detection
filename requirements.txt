@@ -1,0 +1,14 @@
+duckdb>=1.1
+pandas>=2.2
+numpy>=2.0
+pyarrow>=16
+scikit-learn>=1.5
+matplotlib>=3.8
+pytest>=8.0
+# notebooks
+nbformat>=5.10
+nbclient>=0.10
+ipykernel>=6.29
+# Power BI project validation
+jsonschema>=4.20
+requests>=2.31

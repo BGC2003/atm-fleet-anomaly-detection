@@ -1,0 +1,101 @@
+table dim_date
+	lineageTag: fc14b71f-2300-54d6-8cb9-28bc56e12a19
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: 3d3252ce-df55-5f98-8280-49261991280f
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: de343da9-9554-5ec9-af07-21aa8153576b
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b31c790-569b-5c78-89c7-47ff1fed6889
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column month_label
+		dataType: string
+		lineageTag: 0e72d43d-296e-5958-a2c7-07a75b96164b
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: year_month_number
+
+		annotation SummarizationSetBy = User
+
+	column year_month_number
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 317ec18c-2c6c-5660-9305-45fb173e9087
+		summarizeBy: none
+		sourceColumn: year_month_number
+
+		annotation SummarizationSetBy = User
+
+	column week_start
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: d183e3b4-95ad-53f7-96b4-f5a5dcd25491
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column day_name
+		dataType: string
+		lineageTag: 2e55c4c9-273f-5b0c-bcf6-f60aa5040ebe
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week_number
+
+		annotation SummarizationSetBy = User
+
+	column day_of_week_number
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ba5fd415-45ca-55e3-b157-0510917fcfcf
+		summarizeBy: none
+		sourceColumn: day_of_week_number
+
+		annotation SummarizationSetBy = User
+
+	column is_bank_holiday
+		dataType: boolean
+		lineageTag: cfec13df-eea6-51ac-adb4-fa2e27be56d7
+		summarizeBy: none
+		sourceColumn: is_bank_holiday
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_date.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date", type date}, {"year", Int64.Type}, {"month_number", Int64.Type}, {"month_label", type text}, {"year_month_number", Int64.Type}, {"week_start", type date}, {"day_name", type text}, {"day_of_week_number", Int64.Type}, {"is_bank_holiday", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,304 @@
+table fact_machine_daily
+	lineageTag: 0ad309cc-47ae-5daa-a8be-78e22ba79b31
+
+	measure Withdrawals = SUM ( fact_machine_daily[withdrawals] )
+		formatString: #,0
+		displayFolder: Usage
+		lineageTag: f11d792b-26ff-5c50-b2fb-4020213b19f6
+
+	/// Seasonal baseline: the same hour in each of the previous six weeks (median), scaled to time in service.
+	measure 'Expected Withdrawals' = SUM ( fact_machine_daily[expected_withdrawals] )
+		formatString: #,0
+		displayFolder: Usage
+		lineageTag: e7a15634-e6d2-5d27-94a5-d82acea98bb4
+
+	measure 'Cash Dispensed' = SUM ( fact_machine_daily[withdrawal_value_gbp] )
+		formatString: \£#,0
+		displayFolder: Usage
+		lineageTag: 547cca58-74bb-548e-986e-499a1537443a
+
+	/// Declined transactions as a share of withdrawal attempts.
+	measure 'Decline Rate %' =
+			DIVIDE (
+			    SUM ( fact_machine_daily[declined] ),
+			    SUM ( fact_machine_daily[declined] ) + SUM ( fact_machine_daily[withdrawals] )
+			)
+		formatString: 0.0%
+		displayFolder: Usage
+		lineageTag: bd165a43-ff5f-5467-9647-1647663a13bc
+
+	/// Card-read errors per 100 card insertions.
+	measure 'Card Errors per 100' =
+			100 * DIVIDE (
+			    SUM ( fact_machine_daily[card_read_errors] ),
+			    SUM ( fact_machine_daily[withdrawals] ) + SUM ( fact_machine_daily[balance_enquiries] )
+			        + SUM ( fact_machine_daily[declined] ) + SUM ( fact_machine_daily[deposits] )
+			)
+		formatString: 0.00
+		displayFolder: Health
+		lineageTag: f9bbcca9-75ba-5b02-99b0-4cf5b03c7312
+
+	/// Share of machine-time not in an unplanned outage (CIT visits are planned and excluded).
+	measure 'Availability %' =
+			1 - DIVIDE (
+			    SUM ( fact_machine_daily[unplanned_offline_minutes] ),
+			    COUNTROWS ( fact_machine_daily ) * 1440
+			)
+		formatString: 0.00%
+		displayFolder: Health
+		lineageTag: 500bb513-3c96-5ddc-b542-4c6c99e2d6c0
+
+	measure 'Unplanned Outage Hours' = SUM ( fact_machine_daily[unplanned_offline_minutes] ) / 60
+		formatString: #,0
+		displayFolder: Health
+		lineageTag: 846ebf56-2c6e-58d9-98db-afccf5b32f8f
+
+	measure 'Critical Faults' = SUM ( fact_machine_daily[critical_faults] )
+		formatString: #,0
+		displayFolder: Health
+		lineageTag: 86cb816f-1811-5230-82d4-062ff8932beb
+
+	measure 'Note Jams' = SUM ( fact_machine_daily[note_jams] )
+		formatString: #,0
+		displayFolder: Health
+		lineageTag: 2b5793da-d26c-505c-a2f3-20a459f7caa5
+
+	/// Times a machine ran out of £20 notes.
+	measure 'Cash-outs' = SUM ( fact_machine_daily[cash_outs] )
+		formatString: #,0
+		displayFolder: Health
+		lineageTag: ea8ceb10-d556-5e1d-890b-df32096ee6e0
+
+	measure 'End-of-day Cash' = SUM ( fact_machine_daily[end_of_day_cash_gbp] )
+		formatString: \£#,0
+		displayFolder: Cash
+		lineageTag: 972e0bfd-299c-514b-ab64-1aebed8d6f0a
+
+	column machine_id
+		dataType: string
+		lineageTag: 51133b8e-3214-557e-9738-30f1824ba54c
+		summarizeBy: none
+		sourceColumn: machine_id
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 79d798d7-2716-5f1a-88b6-db06c5ffec14
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column reported_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: fe3551a6-1f77-5c06-a89e-c84258724e00
+		summarizeBy: none
+		sourceColumn: reported_hours
+
+		annotation SummarizationSetBy = User
+
+	column withdrawals
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c36e33d-75b9-574f-b319-4b0df914efac
+		summarizeBy: sum
+		sourceColumn: withdrawals
+
+		annotation SummarizationSetBy = User
+
+	column withdrawal_value_gbp
+		dataType: int64
+		formatString: \£#,0
+		lineageTag: e76621b5-81af-5e5c-9a27-4fafa293a6ba
+		summarizeBy: sum
+		sourceColumn: withdrawal_value_gbp
+
+		annotation SummarizationSetBy = User
+
+	column balance_enquiries
+		dataType: int64
+		formatString: 0
+		lineageTag: bd2d547b-cbde-52fe-92af-9bc0f391737e
+		summarizeBy: sum
+		sourceColumn: balance_enquiries
+
+		annotation SummarizationSetBy = User
+
+	column declined
+		dataType: int64
+		formatString: 0
+		lineageTag: c4593257-8d46-58bf-bfd1-ff00f65511f4
+		summarizeBy: sum
+		sourceColumn: declined
+
+		annotation SummarizationSetBy = User
+
+	column deposits
+		dataType: int64
+		formatString: 0
+		lineageTag: a5bc087e-1d14-58b1-8927-e794c0f3ec9b
+		summarizeBy: sum
+		sourceColumn: deposits
+
+		annotation SummarizationSetBy = User
+
+	column deposit_value_gbp
+		dataType: int64
+		formatString: \£#,0
+		lineageTag: 79e95ed7-7c23-51a1-a69d-9f75e277e996
+		summarizeBy: sum
+		sourceColumn: deposit_value_gbp
+
+		annotation SummarizationSetBy = User
+
+	column card_read_errors
+		dataType: int64
+		formatString: 0
+		lineageTag: 4562aa71-b24d-5062-88fa-b5305e04d37c
+		summarizeBy: sum
+		sourceColumn: card_read_errors
+
+		annotation SummarizationSetBy = User
+
+	column note_jams
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b4e3e50-7079-5a84-bca3-124e41121ac7
+		summarizeBy: sum
+		sourceColumn: note_jams
+
+		annotation SummarizationSetBy = User
+
+	column critical_faults
+		dataType: int64
+		formatString: 0
+		lineageTag: d4831310-ec38-54e3-a44f-b1ed93c6cfc6
+		summarizeBy: sum
+		sourceColumn: critical_faults
+
+		annotation SummarizationSetBy = User
+
+	column cash_outs
+		dataType: int64
+		formatString: 0
+		lineageTag: aa766548-2556-5f73-b571-a2f1fd1d4e77
+		summarizeBy: sum
+		sourceColumn: cash_outs
+
+		annotation SummarizationSetBy = User
+
+	column offline_minutes
+		dataType: double
+		lineageTag: a54dbb1b-ac63-50cf-aa86-f521db307292
+		summarizeBy: sum
+		sourceColumn: offline_minutes
+
+		annotation SummarizationSetBy = User
+
+	column unplanned_offline_minutes
+		dataType: double
+		lineageTag: cf498141-0237-5ae0-a4e2-86f70bf60c31
+		summarizeBy: sum
+		sourceColumn: unplanned_offline_minutes
+
+		annotation SummarizationSetBy = User
+
+	column availability
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 60c93cca-f05e-5a75-9469-5149bd491bd3
+		summarizeBy: none
+		sourceColumn: availability
+
+		annotation SummarizationSetBy = User
+
+	column min_cash_gbp
+		dataType: int64
+		formatString: \£#,0
+		lineageTag: 0364b843-83ce-549d-8d69-4d05c10381d8
+		summarizeBy: none
+		sourceColumn: min_cash_gbp
+
+		annotation SummarizationSetBy = User
+
+	column end_of_day_cash_gbp
+		dataType: int64
+		formatString: \£#,0
+		lineageTag: 82faa8b5-dd02-5b53-8848-643a06bfdc29
+		summarizeBy: none
+		sourceColumn: end_of_day_cash_gbp
+
+		annotation SummarizationSetBy = User
+
+	column expected_withdrawals
+		dataType: double
+		lineageTag: bff94c5e-896f-5ac2-b763-b13317f8562d
+		summarizeBy: sum
+		sourceColumn: expected_withdrawals
+
+		annotation SummarizationSetBy = User
+
+	column volume_ratio
+		dataType: double
+		lineageTag: e43ca3ab-ebaa-5330-b747-d6d5670d76dd
+		summarizeBy: none
+		sourceColumn: volume_ratio
+
+		annotation SummarizationSetBy = User
+
+	column volume_z
+		dataType: double
+		lineageTag: 83af6a0d-befa-5e6d-ad65-a2f844b4ced5
+		summarizeBy: none
+		sourceColumn: volume_z
+
+		annotation SummarizationSetBy = User
+
+	column decline_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: fac0b492-7bc6-5fbf-a981-dc9a038a9f81
+		summarizeBy: none
+		sourceColumn: decline_rate
+
+		annotation SummarizationSetBy = User
+
+	column decline_z
+		dataType: double
+		lineageTag: 5dce0375-0580-5a80-96ce-3e844f91ee54
+		summarizeBy: none
+		sourceColumn: decline_z
+
+		annotation SummarizationSetBy = User
+
+	column jam_z
+		dataType: double
+		lineageTag: d08094ee-c255-5b9d-9e5b-368174aec14b
+		summarizeBy: none
+		sourceColumn: jam_z
+
+		annotation SummarizationSetBy = User
+
+	column isolation_forest_score
+		dataType: double
+		lineageTag: c2e65799-f923-5edb-88ab-bab04ded2258
+		summarizeBy: none
+		sourceColumn: isolation_forest_score
+
+		annotation SummarizationSetBy = User
+
+	partition fact_machine_daily = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_machine_daily.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"machine_id", type text}, {"date", type date}, {"reported_hours", Int64.Type}, {"withdrawals", Int64.Type}, {"withdrawal_value_gbp", Int64.Type}, {"balance_enquiries", Int64.Type}, {"declined", Int64.Type}, {"deposits", Int64.Type}, {"deposit_value_gbp", Int64.Type}, {"card_read_errors", Int64.Type}, {"note_jams", Int64.Type}, {"critical_faults", Int64.Type}, {"cash_outs", Int64.Type}, {"offline_minutes", type number}, {"unplanned_offline_minutes", type number}, {"availability", type number}, {"min_cash_gbp", Int64.Type}, {"end_of_day_cash_gbp", Int64.Type}, {"expected_withdrawals", type number}, {"volume_ratio", type number}, {"volume_z", type number}, {"decline_rate", type number}, {"decline_z", type number}, {"jam_z", type number}, {"isolation_forest_score", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

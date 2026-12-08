@@ -1,0 +1,61 @@
+table dim_event_code
+	lineageTag: 34d04628-7bd8-540d-90f6-cf582368f344
+
+	column code
+		dataType: string
+		lineageTag: 6ce4317a-edc3-5669-a055-aab7062e74cf
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = User
+
+	column description
+		dataType: string
+		lineageTag: 0512eb85-6da3-59b3-bbe1-c20a1ba0c4c8
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = User
+
+	column severity
+		dataType: string
+		lineageTag: b196699a-ad65-5e75-a747-82809e9da0c3
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = User
+
+	column component
+		dataType: string
+		lineageTag: 4f97649b-84ba-5f83-a729-c0758b6f40f7
+		summarizeBy: none
+		sourceColumn: component
+
+		annotation SummarizationSetBy = User
+
+	column takes_out_of_service
+		dataType: boolean
+		lineageTag: ae798635-a82c-5340-9986-f0a08b23205d
+		summarizeBy: none
+		sourceColumn: takes_out_of_service
+
+		annotation SummarizationSetBy = User
+
+	column is_documented
+		dataType: boolean
+		lineageTag: 60993015-84eb-5781-8a1a-e9892806c845
+		summarizeBy: none
+		sourceColumn: is_documented
+
+		annotation SummarizationSetBy = User
+
+	partition dim_event_code = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_event_code.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"code", type text}, {"description", type text}, {"severity", type text}, {"component", type text}, {"takes_out_of_service", type logical}, {"is_documented", type logical}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

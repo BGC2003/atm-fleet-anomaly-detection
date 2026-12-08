@@ -1,0 +1,43 @@
+relationship 7a215e02-270c-52df-ab38-f83ab6890783
+	fromColumn: dim_machine.site_id
+	toColumn: dim_site.site_id
+
+relationship 2530f66b-f99f-5142-b9a6-db422fc52f3a
+	fromColumn: fact_machine_daily.machine_id
+	toColumn: dim_machine.machine_id
+
+relationship 38631859-f7a6-5536-a926-a63142611dbd
+	fromColumn: fact_machine_daily.date
+	toColumn: dim_date.date
+
+relationship 01109a1b-2313-50af-a7c7-2c7e7401cb5d
+	fromColumn: fact_device_events.machine_id
+	toColumn: dim_machine.machine_id
+
+relationship 21767225-2081-5e03-b7e3-fffb2a3fb89f
+	fromColumn: fact_device_events.date
+	toColumn: dim_date.date
+
+relationship 352f8cc9-9f3f-5062-baea-8e7fb59d9d1a
+	fromColumn: fact_device_events.code
+	toColumn: dim_event_code.code
+
+relationship 00dae3b4-e20e-5e16-9d6d-37998ee1701f
+	fromColumn: fact_replenishments.machine_id
+	toColumn: dim_machine.machine_id
+
+relationship 4453f326-8b2b-5319-b319-50289d03e4db
+	fromColumn: fact_replenishments.date
+	toColumn: dim_date.date
+
+relationship f129ff47-32d2-5e47-ba54-9c63059e1749
+	fromColumn: alerts.machine_id
+	toColumn: dim_machine.machine_id
+
+relationship 9b8309d0-0751-58e5-b37a-e64fe10ce50d
+	fromColumn: alerts.raised_date
+	toColumn: dim_date.date
+
+relationship b2253957-dbf3-553f-bb2e-e54238d3a6a1
+	fromColumn: model_card_errors.date
+	toColumn: dim_date.date

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "FleetHealth"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a379f07f-df32-5426-af6f-40a8c17cc275"
+  }
+}

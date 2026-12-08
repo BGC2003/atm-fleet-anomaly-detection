@@ -1,0 +1,122 @@
+table dim_machine
+	lineageTag: 110643a3-a242-5001-a526-97100fa19c46
+
+	column machine_id
+		dataType: string
+		lineageTag: babf0f97-63e2-5f4b-b7b2-7e0e582855a2
+		summarizeBy: none
+		sourceColumn: machine_id
+
+		annotation SummarizationSetBy = User
+
+	column site_id
+		dataType: string
+		lineageTag: 4a15a89c-3874-5635-a553-22260a1db6d8
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = User
+
+	column site_name
+		dataType: string
+		lineageTag: 2cfd23c7-7ee4-5376-ab66-571c7077a53b
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = User
+
+	column site_type
+		dataType: string
+		lineageTag: de8aae39-6753-5c87-a7fe-edc5520b4204
+		summarizeBy: none
+		sourceColumn: site_type
+
+		annotation SummarizationSetBy = User
+
+	column town
+		dataType: string
+		lineageTag: bb0b4e86-0dbf-5c5b-b6ec-d88459983b96
+		summarizeBy: none
+		sourceColumn: town
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: d3817099-7f07-5f8a-b1ea-d943792810e3
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column position
+		dataType: int64
+		formatString: 0
+		lineageTag: 5509b881-878f-52ce-bfd5-cf2863dae0eb
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = User
+
+	column model
+		dataType: string
+		lineageTag: 6e61ccee-9bed-5cb2-8692-68a3197cddf1
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column kind
+		dataType: string
+		lineageTag: 5e59c79f-d862-5729-b37d-023d0a0b83f5
+		summarizeBy: none
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = User
+
+	column firmware_at_start
+		dataType: string
+		lineageTag: a9c5c6c3-794e-5f87-878a-55d21167cc65
+		summarizeBy: none
+		sourceColumn: firmware_at_start
+
+		annotation SummarizationSetBy = User
+
+	column install_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: a6973250-4e54-59f5-902c-f4f24e37727e
+		summarizeBy: none
+		sourceColumn: install_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column cit_cycle_days
+		dataType: int64
+		formatString: 0
+		lineageTag: a58d6cd3-6fec-520e-93b6-0a5b2890a9b5
+		summarizeBy: none
+		sourceColumn: cit_cycle_days
+
+		annotation SummarizationSetBy = User
+
+	column machine_label
+		dataType: string
+		lineageTag: 3db32e5c-e49a-5fb9-9621-5fed5122350d
+		summarizeBy: none
+		sourceColumn: machine_label
+
+		annotation SummarizationSetBy = User
+
+	partition dim_machine = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_machine.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"machine_id", type text}, {"site_id", type text}, {"site_name", type text}, {"site_type", type text}, {"town", type text}, {"region", type text}, {"position", Int64.Type}, {"model", type text}, {"kind", type text}, {"firmware_at_start", type text}, {"install_date", type date}, {"cit_cycle_days", Int64.Type}, {"machine_label", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

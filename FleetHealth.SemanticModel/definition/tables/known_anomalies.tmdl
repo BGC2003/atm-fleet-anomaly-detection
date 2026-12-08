@@ -1,0 +1,79 @@
+table known_anomalies
+	lineageTag: 57870498-8a92-56c7-a9a8-2aefd76c0960
+
+	column incident_id
+		dataType: string
+		lineageTag: d6cdd611-9d8e-5d65-b633-58932e0b2c7c
+		summarizeBy: none
+		sourceColumn: incident_id
+
+		annotation SummarizationSetBy = User
+
+	column incident_type
+		dataType: string
+		lineageTag: 41342d91-82df-5fff-8c8a-54f1ae333e61
+		summarizeBy: none
+		sourceColumn: incident_type
+
+		annotation SummarizationSetBy = User
+
+	column scope_type
+		dataType: string
+		lineageTag: 9c996571-a576-537d-beb1-cf73ad1a6383
+		summarizeBy: none
+		sourceColumn: scope_type
+
+		annotation SummarizationSetBy = User
+
+	column scope_id
+		dataType: string
+		lineageTag: f7db9e93-989a-57b8-81c3-c629a9f844a2
+		summarizeBy: none
+		sourceColumn: scope_id
+
+		annotation SummarizationSetBy = User
+
+	column start_utc
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: aff28b7d-5c91-507e-bcfd-9ac1e0c90df1
+		summarizeBy: none
+		sourceColumn: start_utc
+
+		annotation SummarizationSetBy = User
+
+	column end_utc
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 0ca3b30c-7583-5318-bbb3-463a5a16102f
+		summarizeBy: none
+		sourceColumn: end_utc
+
+		annotation SummarizationSetBy = User
+
+	column description
+		dataType: string
+		lineageTag: 14cb01f7-85f8-5eae-b945-447732d265ff
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = User
+
+	column root_cause
+		dataType: string
+		lineageTag: 7416a275-7f98-542e-bf60-dc12e8698b65
+		summarizeBy: none
+		sourceColumn: root_cause
+
+		annotation SummarizationSetBy = User
+
+	partition known_anomalies = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "known_anomalies.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"incident_id", type text}, {"incident_type", type text}, {"scope_type", type text}, {"scope_id", type text}, {"start_utc", type datetime}, {"end_utc", type datetime}, {"description", type text}, {"root_cause", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

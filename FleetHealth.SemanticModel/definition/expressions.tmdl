@@ -1,0 +1,6 @@
+/// Folder holding the gold Parquet files (data/gold). Change it in Power BI Desktop under
+/// Transform data > Edit parameters, or run scripts/build_pbip.py --data-folder.
+expression DataFolder = "C:\Users\Benja\Desktop\CodingProjects\atm_fleet_anomaly\data\gold\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 94671dcb-de67-509c-924d-e761692d1766
+
+	annotation PBI_ResultType = Text

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.schema_cache/
+lakehouse.duckdb
+lakehouse.duckdb.wal
+scratch.duckdb
+# bronze is regenerated from the seed (python build.py --generate); gold is committed for Power BI
+data/bronze/
+# Power BI Desktop local state
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

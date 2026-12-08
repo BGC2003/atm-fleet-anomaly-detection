@@ -1,0 +1,83 @@
+table fact_replenishments
+	lineageTag: ba03315c-2978-5e46-b3d9-823435d0718f
+
+	column visit_id
+		dataType: string
+		lineageTag: 373f798d-2ffb-5392-a34a-ce7114c4078a
+		summarizeBy: none
+		sourceColumn: visit_id
+
+		annotation SummarizationSetBy = User
+
+	column machine_id
+		dataType: string
+		lineageTag: 67257031-4261-580c-a558-c48cb3a9b12f
+		summarizeBy: none
+		sourceColumn: machine_id
+
+		annotation SummarizationSetBy = User
+
+	column crew_id
+		dataType: string
+		lineageTag: 7b083cb3-ec03-5593-89ee-52accf06fb1b
+		summarizeBy: none
+		sourceColumn: crew_id
+
+		annotation SummarizationSetBy = User
+
+	column arrived_utc
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 8aae42f4-4232-5239-9d59-b9b1726abec7
+		summarizeBy: none
+		sourceColumn: arrived_utc
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: c30cd794-53d9-5659-8a10-edea725fdc03
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column emergency
+		dataType: boolean
+		lineageTag: b8ae6c8e-5432-51a8-afe3-3c6f5cfe74b6
+		summarizeBy: none
+		sourceColumn: emergency
+
+		annotation SummarizationSetBy = User
+
+	column cash_found_gbp
+		dataType: int64
+		formatString: \£#,0
+		lineageTag: 9c44dbb2-e491-58d7-a991-60e0bb941195
+		summarizeBy: none
+		sourceColumn: cash_found_gbp
+
+		annotation SummarizationSetBy = User
+
+	column loaded_gbp
+		dataType: int64
+		formatString: \£#,0
+		lineageTag: 2225d8ca-6a40-5ad9-9887-41c93119006b
+		summarizeBy: none
+		sourceColumn: loaded_gbp
+
+		annotation SummarizationSetBy = User
+
+	partition fact_replenishments = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_replenishments.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"visit_id", type text}, {"machine_id", type text}, {"crew_id", type text}, {"arrived_utc", type datetime}, {"date", type date}, {"emergency", type logical}, {"cash_found_gbp", Int64.Type}, {"loaded_gbp", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

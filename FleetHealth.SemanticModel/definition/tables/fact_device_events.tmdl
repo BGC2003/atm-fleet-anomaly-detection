@@ -1,0 +1,115 @@
+table fact_device_events
+	lineageTag: 0498495c-4d05-550b-b46d-080d2d83ebde
+
+	column event_id
+		dataType: string
+		lineageTag: 8b192ba3-ce78-5a66-b5cf-3ad2036301d3
+		summarizeBy: none
+		sourceColumn: event_id
+
+		annotation SummarizationSetBy = User
+
+	column machine_id
+		dataType: string
+		lineageTag: e6a9b532-21be-5bad-90bb-db8f827b6947
+		summarizeBy: none
+		sourceColumn: machine_id
+
+		annotation SummarizationSetBy = User
+
+	column event_utc
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 4f44ae5e-bc50-5895-a1ff-61720a99dbdf
+		summarizeBy: none
+		sourceColumn: event_utc
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 756a7014-1cd9-5ee9-b669-de2a8e5e0f3e
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column code
+		dataType: string
+		lineageTag: 6a2a442d-201a-5443-b3ba-5231d94e8154
+		summarizeBy: none
+		sourceColumn: code
+
+		annotation SummarizationSetBy = User
+
+	column code_raw
+		dataType: string
+		lineageTag: 3db2dbbf-875a-504f-907a-6f477b4586a8
+		summarizeBy: none
+		sourceColumn: code_raw
+
+		annotation SummarizationSetBy = User
+
+	column severity
+		dataType: string
+		lineageTag: ea96b539-d618-545f-99f9-c43eab02de93
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = User
+
+	column component
+		dataType: string
+		lineageTag: 5de57e02-ef35-510f-8322-1dfa0e253806
+		summarizeBy: none
+		sourceColumn: component
+
+		annotation SummarizationSetBy = User
+
+	column reason
+		dataType: string
+		lineageTag: f18fb75c-7236-5f0c-b834-658484e21b87
+		summarizeBy: none
+		sourceColumn: reason
+
+		annotation SummarizationSetBy = User
+
+	column cassette
+		dataType: int64
+		formatString: 0
+		lineageTag: 9689128e-360c-5fbe-be62-afb8d2c9bcdb
+		summarizeBy: none
+		sourceColumn: cassette
+
+		annotation SummarizationSetBy = User
+
+	column firmware_version
+		dataType: string
+		lineageTag: a3567bac-2c2b-53f1-80ad-02ce16a68bb5
+		summarizeBy: none
+		sourceColumn: firmware_version
+
+		annotation SummarizationSetBy = User
+
+	column delivery_delay_s
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c3f9888-e69d-5d6e-97de-9b0b3e168fde
+		summarizeBy: none
+		sourceColumn: delivery_delay_s
+
+		annotation SummarizationSetBy = User
+
+	partition fact_device_events = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_device_events.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"event_id", type text}, {"machine_id", type text}, {"event_utc", type datetime}, {"date", type date}, {"code", type text}, {"code_raw", type text}, {"severity", type text}, {"component", type text}, {"reason", type text}, {"cassette", Int64.Type}, {"firmware_version", type text}, {"delivery_delay_s", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

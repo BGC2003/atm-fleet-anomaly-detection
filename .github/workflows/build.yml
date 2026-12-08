@@ -1,0 +1,42 @@
+name: Build and test
+
+# Rebuilds everything from the seed on every push: generate the bronze telemetry, build
+# silver and gold in DuckDB, run the detectors, run the SQL data tests, score the alerts
+# against the six planted incidents (the build fails if one is missed or precision drops
+# below 0.6), run pytest, execute the notebooks, and validate the Power BI project files.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Generate, build, detect, test and score
+        run: python build.py --generate
+      - name: Committed answer key and scorecard are up to date
+        run: git diff --exit-code -- data/answer_key docs/scorecard.md
+      - name: Pytest
+        run: python -m pytest
+      - name: Execute the notebooks
+        run: python scripts/run_notebooks.py --check
+      - name: Validate the Power BI project
+        run: python scripts/validate_report.py
+      - name: Upload the scorecard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scorecard
+          path: docs/scorecard.md

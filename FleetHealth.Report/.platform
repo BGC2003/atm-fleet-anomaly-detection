@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FleetHealth"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e6157e62-17d2-5132-a828-dc4480463a44"
+  }
+}

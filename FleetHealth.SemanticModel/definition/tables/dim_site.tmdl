@@ -1,0 +1,96 @@
+table dim_site
+	lineageTag: 089b4f1e-4680-5b12-96c2-c9539a1361ee
+
+	column site_id
+		dataType: string
+		lineageTag: afe74cb8-7fe1-58a4-b471-32d220f626ad
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = User
+
+	column site_name
+		dataType: string
+		lineageTag: fc3ccb43-55a0-5697-ab5e-9adba7fb5141
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = User
+
+	column town
+		dataType: string
+		lineageTag: 7b8572fd-3afd-55d5-b189-d2cd4484b988
+		summarizeBy: none
+		sourceColumn: town
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: 3479275f-73b4-5f46-88e9-a5b0939e1eac
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column site_type
+		dataType: string
+		lineageTag: e72b35e0-efe9-5088-8d2c-cc7858cf250e
+		summarizeBy: none
+		sourceColumn: site_type
+
+		annotation SummarizationSetBy = User
+
+	column latitude
+		dataType: double
+		lineageTag: e3920fca-f401-5829-8afe-c8c96d7f9d18
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = User
+
+	column longitude
+		dataType: double
+		lineageTag: c2db9f4b-995f-5896-bc44-93355427040e
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = User
+
+	column open_hour_local
+		dataType: int64
+		formatString: 0
+		lineageTag: ca477ae2-226c-5555-ae13-4b72c9efb8f8
+		summarizeBy: none
+		sourceColumn: open_hour_local
+
+		annotation SummarizationSetBy = User
+
+	column close_hour_local
+		dataType: int64
+		formatString: 0
+		lineageTag: f6620b7a-0a76-599d-9220-6a640fb59f96
+		summarizeBy: none
+		sourceColumn: close_hour_local
+
+		annotation SummarizationSetBy = User
+
+	column machines
+		dataType: int64
+		formatString: 0
+		lineageTag: 8129d73d-1801-5f3a-9ebf-7659ecc43921
+		summarizeBy: none
+		sourceColumn: machines
+
+		annotation SummarizationSetBy = User
+
+	partition dim_site = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_site.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"site_id", type text}, {"site_name", type text}, {"town", type text}, {"region", type text}, {"site_type", type text}, {"latitude", type number}, {"longitude", type number}, {"open_hour_local", Int64.Type}, {"close_hour_local", Int64.Type}, {"machines", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

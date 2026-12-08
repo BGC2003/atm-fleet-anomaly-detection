@@ -1,0 +1,175 @@
+table alerts
+	lineageTag: 0c23372b-5c5a-538b-9a25-1c0779308eb8
+
+	/// Alerts raised by the layered detectors.
+	measure Alerts = COUNTROWS ( alerts )
+		formatString: #,0
+		displayFolder: Alerts
+		lineageTag: 7bb54b23-854e-59b0-8ed8-85478a46b23e
+
+	/// Alerts that match one of the six incidents in the answer key.
+	measure 'Alerts on Planted Incidents' = CALCULATE ( [Alerts], NOT ISBLANK ( alerts[planted_incident_id] ) )
+		formatString: #,0
+		displayFolder: Alerts
+		lineageTag: f17cf017-f116-50a7-9320-523f3f397f58
+
+	column alert_id
+		dataType: string
+		lineageTag: 86634e6a-668c-5235-921c-533362749d71
+		summarizeBy: none
+		sourceColumn: alert_id
+
+		annotation SummarizationSetBy = User
+
+	column detector
+		dataType: string
+		lineageTag: 6613ecca-7f93-5e7c-ba31-6d3babbe0f14
+		summarizeBy: none
+		sourceColumn: detector
+
+		annotation SummarizationSetBy = User
+
+	column layer
+		dataType: string
+		lineageTag: 00216b79-6e19-5965-89cc-6071f507f1f2
+		summarizeBy: none
+		sourceColumn: layer
+
+		annotation SummarizationSetBy = User
+
+	column scope_type
+		dataType: string
+		lineageTag: 8d6729cf-4f9c-51ff-a42f-f5a2d14599c3
+		summarizeBy: none
+		sourceColumn: scope_type
+
+		annotation SummarizationSetBy = User
+
+	column scope_id
+		dataType: string
+		lineageTag: a8ef179d-66ee-543d-9c33-0aa18bfb2ef7
+		summarizeBy: none
+		sourceColumn: scope_id
+
+		annotation SummarizationSetBy = User
+
+	column machine_id
+		dataType: string
+		lineageTag: c3a8ea27-4369-52c9-8109-bd21f2d46bca
+		summarizeBy: none
+		sourceColumn: machine_id
+
+		annotation SummarizationSetBy = User
+
+	column site_id
+		dataType: string
+		lineageTag: 94f59f68-48ae-5394-9205-201aca253c47
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = User
+
+	column start_utc
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 158db4a5-88a1-525a-963b-7c77ee1142ba
+		summarizeBy: none
+		sourceColumn: start_utc
+
+		annotation SummarizationSetBy = User
+
+	column end_utc
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 9acc9c1a-1896-561e-a480-fd84ef40283b
+		summarizeBy: none
+		sourceColumn: end_utc
+
+		annotation SummarizationSetBy = User
+
+	column raised_utc
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 59813848-c9d0-5415-bf98-3c97d88d347a
+		summarizeBy: none
+		sourceColumn: raised_utc
+
+		annotation SummarizationSetBy = User
+
+	column raised_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 3320ae9a-b319-5e18-b8b2-cff3c9ead4cf
+		summarizeBy: none
+		sourceColumn: raised_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column metric
+		dataType: string
+		lineageTag: 819da588-70d7-595c-ac49-435568cee380
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = User
+
+	column observed
+		dataType: double
+		lineageTag: 1d61c220-a8f2-5ba4-a0d9-9652c662bb0c
+		summarizeBy: none
+		sourceColumn: observed
+
+		annotation SummarizationSetBy = User
+
+	column expected
+		dataType: double
+		lineageTag: 8ea0bba7-7e3d-5e9c-9c1a-8424fc8a6af8
+		summarizeBy: none
+		sourceColumn: expected
+
+		annotation SummarizationSetBy = User
+
+	column score
+		dataType: double
+		lineageTag: 871649ba-9892-58ba-86c7-6cf415cf1e20
+		summarizeBy: none
+		sourceColumn: score
+
+		annotation SummarizationSetBy = User
+
+	column severity
+		dataType: string
+		lineageTag: 4a8e5b9c-70b3-5ead-b166-3e73007d9742
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = User
+
+	column message
+		dataType: string
+		lineageTag: 54223576-b1c7-5a0d-b460-3519f77171f5
+		summarizeBy: none
+		sourceColumn: message
+
+		annotation SummarizationSetBy = User
+
+	column planted_incident_id
+		dataType: string
+		lineageTag: 7a9c65bf-455b-56a3-9c9d-f23372b67b61
+		summarizeBy: none
+		sourceColumn: planted_incident_id
+
+		annotation SummarizationSetBy = User
+
+	partition alerts = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "alerts.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"alert_id", type text}, {"detector", type text}, {"layer", type text}, {"scope_type", type text}, {"scope_id", type text}, {"machine_id", type text}, {"site_id", type text}, {"start_utc", type datetime}, {"end_utc", type datetime}, {"raised_utc", type datetime}, {"raised_date", type date}, {"metric", type text}, {"observed", type number}, {"expected", type number}, {"score", type number}, {"severity", type text}, {"message", type text}, {"planted_incident_id", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

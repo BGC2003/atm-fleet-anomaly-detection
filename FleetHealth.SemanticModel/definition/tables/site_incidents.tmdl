@@ -1,0 +1,90 @@
+table site_incidents
+	lineageTag: 28d1b65c-d7c2-5a1b-a94e-681250c7da5e
+
+	column site_incident_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 76517530-1b05-5499-8a82-8a5336483e0e
+		summarizeBy: none
+		sourceColumn: site_incident_no
+
+		annotation SummarizationSetBy = User
+
+	column site_id
+		dataType: string
+		lineageTag: 9fbbdd63-9828-5504-b92d-e3f0fd54552c
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = User
+
+	column start_utc
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 75c23560-58b1-583e-9b0d-41121da82b32
+		summarizeBy: none
+		sourceColumn: start_utc
+
+		annotation SummarizationSetBy = User
+
+	column all_down_utc
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: a2012cb8-ddb0-5308-b4a0-0ac9e557e4f9
+		summarizeBy: none
+		sourceColumn: all_down_utc
+
+		annotation SummarizationSetBy = User
+
+	column end_utc
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: ca63eacb-9cd7-5098-948d-498b3cb59dac
+		summarizeBy: none
+		sourceColumn: end_utc
+
+		annotation SummarizationSetBy = User
+
+	column machines
+		dataType: int64
+		formatString: 0
+		lineageTag: 4032c5c6-53f2-5b1b-bd8a-6061692b4656
+		summarizeBy: none
+		sourceColumn: machines
+
+		annotation SummarizationSetBy = User
+
+	column minutes_all_down
+		dataType: double
+		lineageTag: c351628d-21a3-5bb9-8792-d66e254125a9
+		summarizeBy: none
+		sourceColumn: minutes_all_down
+
+		annotation SummarizationSetBy = User
+
+	column onset_spread_minutes
+		dataType: double
+		lineageTag: 7e40bb1e-ef13-5e60-9af7-e4d513a3f345
+		summarizeBy: none
+		sourceColumn: onset_spread_minutes
+
+		annotation SummarizationSetBy = User
+
+	column reason_codes
+		dataType: string
+		lineageTag: 76b614d5-4852-5bf3-a7e9-4abf1ab5f179
+		summarizeBy: none
+		sourceColumn: reason_codes
+
+		annotation SummarizationSetBy = User
+
+	partition site_incidents = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "site_incidents.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"site_incident_no", Int64.Type}, {"site_id", type text}, {"start_utc", type datetime}, {"all_down_utc", type datetime}, {"end_utc", type datetime}, {"machines", Int64.Type}, {"minutes_all_down", type number}, {"onset_spread_minutes", type number}, {"reason_codes", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,23 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder","dim_date","dim_site","dim_machine","dim_event_code","fact_machine_daily","fact_device_events","fact_replenishments","alerts","site_incidents","model_card_errors","known_anomalies"]
+
+ref table dim_date
+ref table dim_site
+ref table dim_machine
+ref table dim_event_code
+ref table fact_machine_daily
+ref table fact_device_events
+ref table fact_replenishments
+ref table alerts
+ref table site_incidents
+ref table model_card_errors
+ref table known_anomalies
